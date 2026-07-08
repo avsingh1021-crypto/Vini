@@ -199,6 +199,7 @@ happiness and success. 💖
 <div class="cake">🎂</div>
 
 </div>
+    <audio id="music" src="birthday.mp3"></audio>
 <script>
 
 // ❤️ Typewriter
@@ -312,8 +313,7 @@ setInterval(fireworks, 4000);
 // // 🎁 Gift Button + Music
 document.getElementById("giftBtn").addEventListener("click", function () {
 
-    let music = new Audio("birthday.mp3");
-    music.play();
+    document.getElementById("music").play();
 
     confetti();
     fireworks();
