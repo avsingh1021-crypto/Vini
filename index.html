@@ -309,6 +309,12 @@ setInterval(fireworks, 4000);
 
 // 🎁 Gift Button
 
+// // 🎁 Gift Button + Music
+document.getElementById("giftBtn").addEventListener("click", function () {
+
+    let music = new Audio("birthday.mp3");
+    music.play();
+
     confetti();
     fireworks();
 
@@ -322,8 +328,7 @@ setInterval(fireworks, 4000);
     🎂 Have the Best Birthday Ever 🎂
     `;
 
-};
-// =========================
+});
 // 🎵 Background Music
 // =========================
 
