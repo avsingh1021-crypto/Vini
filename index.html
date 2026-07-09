@@ -278,35 +278,48 @@ function confetti() {
 }
 
 // 🎆 Fireworks
-function fireworks() {
-    for (let i = 0; i < 50; i++) {
-        let spark = document.createElement("div");
-        spark.style.position = "fixed";
-        spark.style.width = "6px";
-        spark.style.height = "6px";
-        spark.style.borderRadius = "50%";
-        spark.style.background = `hsl(${Math.random()*360},100%,60%)`;
-        spark.style.left = "50vw";
-        spark.style.top = "40vh";
-        spark.style.zIndex = "999";
+function fireworks(){
 
-        let x = (Math.random()-0.5) * 500;
-        let y = (Math.random()-0.5) * 500;
+    for(let k=0;k<8;k++){
 
-        spark.animate([
-            {transform:"translate(0,0)",opacity:1},
-            {transform:`translate(${x}px,${y}px)`,opacity:0}
-        ],{
-            duration:1500,
-            easing:"ease-out"
-        });
+        let centerX=Math.random()*window.innerWidth;
+        let centerY=Math.random()*window.innerHeight*0.7;
 
-        document.body.appendChild(spark);
-        setTimeout(()=>spark.remove(),1500);
+        for(let i=0;i<80;i++){
+
+            let spark=document.createElement("div");
+
+            spark.style.position="fixed";
+            spark.style.left=centerX+"px";
+            spark.style.top=centerY+"px";
+            spark.style.width="8px";
+            spark.style.height="8px";
+            spark.style.borderRadius="50%";
+            spark.style.background=`hsl(${Math.random()*360},100%,60%)`;
+            spark.style.pointerEvents="none";
+            spark.style.zIndex="9999";
+
+            document.body.appendChild(spark);
+
+            let angle=Math.random()*Math.PI*2;
+            let distance=Math.random()*250+80;
+
+            let x=Math.cos(angle)*distance;
+            let y=Math.sin(angle)*distance;
+
+            spark.animate([
+                {transform:"translate(0,0) scale(1)",opacity:1},
+                {transform:`translate(${x}px,${y}px) scale(0)`,opacity:0}
+            ],{
+                duration:1800,
+                easing:"ease-out"
+            });
+
+            setTimeout(()=>spark.remove(),1800);
+        }
     }
 }
-
-setInterval(fireworks, 4000);
+setInterval(fireworks,2500);
 
 // 🎁 Gift Button
 
@@ -316,8 +329,10 @@ document.getElementById("giftBtn").addEventListener("click", function () {
     document.getElementById("music").play();
 
     confetti();
-    fireworks();
-
+    
+for(let i=0;i<3;i++){
+    setTimeout(fireworks,i*700);
+}
     document.querySelector(".message").innerHTML = `
     💖 Happy Birthday My Dear Vini 💖<br><br>
     May your smile always stay beautiful 😊<br>
